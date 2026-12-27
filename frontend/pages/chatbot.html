@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Communication Assistant - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="matchmaking.html">Matchmaking</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="chatbot.html">AI Assistant</a>
+    </nav>
+
+    <header>
+        <h1>AI Communication Assistant</h1>
+
+        <p class="tagline">
+            This is here to help you with communication alongside supporting your social gaming experience.
+        </p>
+    </header>
+
+    <main>
+
+        <div class="chat-container">
+
+            <div id="emotionDisplay">
+                Detected Emotion: Waiting for input...
+            </div>
+
+            <div id="confidenceDisplay">
+                Confidence: --
+            </div>
+
+            <div id="chatBox">
+
+                <div class="bot-message" id="welcomeMessage">
+                </div>
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your message here..."
+                    maxlength="500"
+                    aria-label="Your message"
+                >
+
+                <button
+                    class="btn"
+                    id="sendButton"
+                    type="button"
+                >
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const displayName =
+            localStorage.getItem("displayName") || "Player";
+
+        const playstyle =
+            localStorage.getItem("playstyle") || "Casual";
+
+        const goal =
+            localStorage.getItem("goal") || "Friends";
+
+        const communication =
+            localStorage.getItem("communication") || "Both";
+
+
+        const emotionDisplay =
+            document.getElementById("emotionDisplay");
+
+        const confidenceDisplay =
+            document.getElementById("confidenceDisplay");
+
+        const chatBox =
+            document.getElementById("chatBox");
+
+        const welcomeMessage =
+            document.getElementById("welcomeMessage");
+
+        const userInput =
+            document.getElementById("userInput");
+
+        const sendButton =
+            document.getElementById("sendButton");
+
+
+        let coachingFocus = "";
+
+        if(playstyle === "Competitive") {
+
+            coachingFocus =
+            "I can assist with anxiety in ranked, team work, communication issues and competitive areas.";
+
+        }
+        else {
+
+            coachingFocus =
+            "I can help you with making friends, improving confidence, joining new communities and bettercommunication.";
+
+        }
+
+        welcomeMessage.textContent =
+
+        `Hello ${displayName}!
+
+I can see you're looking for ${goal}
+and prefer ${playstyle} gameplay.
+
+Preferred communication style:
+${communication}.
+
+${coachingFocus}
+
+How can I help today?`;
+
+
+        const responses = {
+
+            nervous: [
+
+                "Many players do seem to feel shy when meeting new people even online for the first time. Try introducing yourself and talking about what sort of games you like.",
+
+                "Creating new friendships online can take time. Try to focus more on being yourself instead of trying tomake a perfect first impression.",
+
+                "You are not alone in trying to form new friendships. Sometimes just saying a simple greeting can be fine when it comes to connecting.",
+
+                "I know that sometimes starting a conversation can feel awkward, but your confidence can grow through having more interactions with others."
+
+            ],
+
+            frustrated: [
+
+                "It's common to get annoyed after a hard match. Maybe taking a short break can help relieve tension.",
+
+                "Try to focas more on overall teamwork so you can all imrprove together rather than pointing the blame on others.",
+
+                "A lot of conflicts start because players are frustrated at the game, not because they hate each other.",
+
+                "Stepping away from the game for a few minutes can help with reducing tension and can also help improve future communication."
+
+            ],
+
+            lonely: [
+
+                "Don't worry, lots of gamers join new communities looking for friendships. Friendly interactions can often turn into long-term friendships.",
+
+                "Finding the right teammates can take time. Try to focus more on shared interests instead of skill levels alone.",
+
+                "Building friendships can normally happen through having fun on the game together so don't stress too much about trying to be the best.",
+
+                "You're not alone with feeling like this. A lot of players do seem to struggle with finding the perfect group at first."
+
+            ],
+
+            happy: [
+
+                "It's great to hear you're having a good time. Positive energy can often encourage healthy communities among players.",
+
+                "Keep up the friendly interactions and friendships.",
+
+                "Players more often remember having a fun time rather than individual wins or losses.",
+
+                "I'm loving your enthusiasm. It can create a welcoming experience for new players."
+
+            ],
+
+            disappointed: [
+
+                "I get it, sometimes your gaming experience can be disappointing, however try learning from it to see what can be done better next time.",
+
+                "Try focusing on what went wrong and what can be learned from that experience then think about how could you improve next time.",
+
+                "Disappointment is useful feedback when it comes to deciding what you want from future teammates, I'm here to help you find more compatible ones.",
+
+                "Not every gaming session will be a joyful experience, however with each experience it can help you find more compatible players."
+
+            ],
+
+            disgusted: [
+
+                "Yikes that does sound like an unpleasant experience. Making clear boundaries is very important in online communities.",
+
+                "If a player behaved inappropriately towards you, feel free to file a report alongside avoiding that player entirely.",
+
+                "Respecting others is crucial in many communities. Prioritise spaces where you feel comfortable.",
+
+                "Communities can do a lot better when all members feel safe and respected."
+
+            ],
+
+            toxic: [
+
+                "Toxic behaviour can ruin the experience for everyone in the team. Try finding new players who respect your values.",
+
+                "Muting, blocking or leaving these toxic communities is usually the better option rather than continuing dealing with these negative players.",
+
+                "Constructive communication can contribute towards creating stronger long-term gaming groups.",
+
+                "It's important to remember that another person's behaviour towards you should not define your overall gaming experience."
+
+            ],
+
+            default: [
+
+                "Thank you for providing that information. Can you please tell me more about your experience?",
+
+                "I'd like to understand your experience better. What happened?",
+
+                "Can you please go into more detail about what is going on?",
+
+                "That's interesting. Please tell me more and I'll do my best to help."
+
+            ]
+
+        };
+
+
+        const playerResponses = {
+
+            nervous: [
+                "Bro dw we won't bite.",
+                "Hey dude I used to be shy myself so don't sweat it bro.",
+                "Lemme know when your good, lets run some matches."
+            ],
+
+            frustrated: [
+                "We got unlucky, its calm lets run it back.",
+                "Look we gotta work better together if we want to win, lets lock in.",
+                "Chat we got cooked lmao."
+            ],
+
+            lonely: [
+                "Dw you're more than welcome to join our squad.",
+                "Oh my a noob, dw we'll help you get started.",
+                "Text me if you wanna play again."
+            ],
+
+            happy: [
+                "eyy massive W fr.",
+                "HELL YEAH EZ WIN.",
+                "haha ye that was fun wasn't it?"
+            ],
+
+            disappointed: [
+                "mb bro I let the team down icl.",
+                "It's calm lets run it back we're not ending on a loss.",
+                "OH COME ON I SWEAR IT WASNT MY FAULT."
+            ],
+
+            disgusted: [
+                "ew dude that person is weird bro.",
+                "Yikes that seems uncomfortable, you can chill with us instead if you want lmk.",
+                "my condolences."
+            ],
+
+            toxic: [
+                "Ok we gotta chill or we're gonna get cooked again.",
+                "YOU CALM DOWN IT WAS A MISINPUT!",
+                "That's not very nice."
+            ],
+
+            default: [
+                "uhh, what?",
+                "I have no idea what you're talking about lol.",
+                "... ok bro."
+            ]
+
+        };
+
+
+        const emotionKeywords = {
+
+            nervous: [
+                "nervous",
+                "anxious",
+                "worried",
+                "scared",
+                "awkward",
+                "shy",
+                "uncomfortable",
+                "hesitant",
+                "embarrassed",
+                "afraid",
+                "social anxiety",
+                "don't know what to say",
+                "what if they judge me",
+                "hard to talk to people",
+                "too shy to speak",
+                "i'm stressing",
+                "i am stressing"
+            ],
+
+            frustrated: [
+                "angry",
+                "annoyed",
+                "frustrated",
+                "rage",
+                "upset",
+                "arguing",
+                "blaming",
+                "tilted",
+                "furious",
+                "mad at",
+                "so annoying",
+                "fed up",
+                "had enough",
+                "getting on my nerves",
+                "can't stand",
+                "pissed off"
+            ],
+
+            lonely: [
+                "alone",
+                "lonely",
+                "ignored",
+                "nobody",
+                "excluded",
+                "left out",
+                "don't belong",
+                "no friends",
+                "need friends",
+                "can't find friends",
+                "cant find friends",
+                "no one wants to play",
+                "nobody wants to play",
+                "no one invites me",
+                "always playing alone",
+                "feel isolated",
+                "hard to make friends"
+            ],
+
+            happy: [
+                "happy",
+                "fun",
+                "great",
+                "awesome",
+                "amazing",
+                "excited",
+                "enjoyed",
+                "love playing",
+                "having a blast",
+                "so good",
+                "really enjoyed",
+                "made new friends",
+                "finally found friends",
+                "feeling better",
+                "proud",
+                "fantastic",
+                "had a good time"
+            ],
+
+            disappointed: [
+                "disappointed",
+                "let down",
+                "expected more",
+                "unfair",
+                "waste of time",
+                "sad",
+                "unhappy",
+                "gutted",
+                "didn't go well",
+                "didnt go well",
+                "not what i expected",
+                "wish it went better",
+                "i feel terrible",
+                "lost again",
+                "keeps losing",
+                "really hurt"
+            ],
+
+            disgusted: [
+                "disgusting",
+                "gross",
+                "creepy",
+                "unacceptable",
+                "weird",
+                "repulsive",
+                "makes me sick",
+                "so inappropriate",
+                "really disturbing",
+                "unwanted messages",
+                "inappropriate behaviour",
+                "inappropriate behavior"
+            ],
+
+            toxic: [
+                "toxic",
+                "harassment",
+                "insult",
+                "abuse",
+                "bullying",
+                "bullied",
+                "harassed",
+                "being rude to me",
+                "called me names",
+                "threatened me",
+                "verbally abusive",
+                "keeps insulting me",
+                "people were mocking me"
+            ]
+
+        };
+
+
+        function normaliseMessage(message) {
+
+            return message
+                .toLowerCase()
+                .replace(/[’]/g, "'")
+                .replace(/\b(im)\b/g, "i'm")
+                .replace(/\bcant\b/g, "can't")
+                .replace(/\bdont\b/g, "don't")
+                .replace(/\bdidnt\b/g, "didn't")
+                .replace(/[^a-z0-9'\s]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+
+        }
+
+
+        function isNegated(text, keyword) {
+
+            const words = text.split(" ");
+            const keywordWords = keyword.split(" ");
+
+            const negations = [
+                "not",
+                "never",
+                "no",
+                "don't",
+                "doesn't",
+                "didn't",
+                "wasn't",
+                "isn't",
+                "aren't",
+                "can't",
+                "couldn't"
+            ];
+
+            for(let i = 0; i <= words.length - keywordWords.length; i++) {
+
+                const section =
+                    words.slice(
+                        i,
+                        i + keywordWords.length
+                    ).join(" ");
+
+                if(section === keyword) {
+
+                    const previousWords =
+                        words.slice(
+                            Math.max(0, i - 3),
+                            i
+                        );
+
+                    if(
+                        previousWords.some(
+                            word => negations.includes(word)
+                        )
+                    ) {
+                        return true;
+                    }
+
+                }
+
+            }
+
+            return false;
+
+        }
+
+
+        function detectEmotion(message) {
+
+            const text = normaliseMessage(message);
+
+            const scores = {};
+
+            for(const emotion in emotionKeywords) {
+
+                scores[emotion] = 0;
+
+                for(const keyword of emotionKeywords[emotion]) {
+
+                    const normalisedKeyword =
+                        normaliseMessage(keyword);
+
+                    const escapedKeyword =
+                        normalisedKeyword.replace(
+                            /[.*+?^${}()|[\]\\]/g,
+                            "\\$&"
+                        );
+
+                    const regex = new RegExp(
+                        "(^|\\s)" +
+                        escapedKeyword +
+                        "(?=\\s|$)",
+                        "g"
+                    );
+
+                    let match;
+
+                    while((match = regex.exec(text)) !== null) {
+
+                        const matchingText = match[0].trim();
+
+                        const matchPosition =
+                            match.index + match[0].indexOf(matchingText);
+
+                        const beforeMatch =
+                            text.substring(0, matchPosition);
+
+                        const context =
+                            beforeMatch.split(" ").slice(-3);
+
+                        const negations = [
+                            "not",
+                            "never",
+                            "no",
+                            "don't",
+                            "doesn't",
+                            "didn't",
+                            "wasn't",
+                            "isn't",
+                            "aren't",
+                            "can't",
+                            "couldn't"
+                        ];
+
+                        const negated =
+                            context.some(
+                                word => negations.includes(word)
+                            );
+
+                        if(!negated && !isNegated(text, normalisedKeyword)) {
+
+                            scores[emotion] +=
+                                normalisedKeyword.includes(" ")
+                                ? 3
+                                : 1;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+
+            let bestEmotion = "default";
+            let highestScore = 0;
+            let secondHighest = 0;
+
+            for(const emotion in scores) {
+
+                if(scores[emotion] > highestScore) {
+
+                    secondHighest = highestScore;
+                    highestScore = scores[emotion];
+                    bestEmotion = emotion;
+
+                }
+                else if(scores[emotion] > secondHighest) {
+
+                    secondHighest = scores[emotion];
+
+                }
+
+            }
+
+
+            let confidence = "Uncertain";
+
+            if(highestScore === 0) {
+
+                return {
+                    emotion: "default",
+                    confidence: "No clear match"
+                };
+
+            }
+
+            if(highestScore >= 3 && highestScore > secondHighest) {
+
+                confidence = "Strong keyword match";
+
+            }
+            else if(
+                highestScore >= 2 &&
+                highestScore > secondHighest
+            ) {
+
+                confidence = "Possible match";
+
+            }
+            else {
+
+                confidence = "Uncertain";
+
+            }
+
+            return {
+                emotion: bestEmotion,
+                confidence: confidence
+            };
+
+        }
+
+
+        function addMessage(message, className) {
+
+            const newMessage =
+                document.createElement("div");
+
+            newMessage.className = className;
+
+            newMessage.textContent = message;
+
+            chatBox.appendChild(newMessage);
+
+            chatBox.scrollTop =
+                chatBox.scrollHeight;
+
+        }
+
+
+        function getRandomResponse(responsePool) {
+
+            const randomIndex =
+                Math.floor(
+                    Math.random() * responsePool.length
+                );
+
+            return responsePool[randomIndex];
+
+        }
+
+
+        let isResponding = false;
+
+        function sendMessage() {
+
+            if(isResponding) {
+                return;
+            }
+
+            const message =
+                userInput.value.trim();
+
+            if(message === "") {
+                return;
+            }
+
+            isResponding = true;
+
+            sendButton.disabled = true;
+            sendButton.textContent = "Responding...";
+
+            addMessage(
+                message,
+                "user-message"
+            );
+
+            const result =
+                detectEmotion(message);
+
+            const emotion =
+                result.emotion;
+
+            emotionDisplay.textContent =
+                "Detected Emotion: " +
+                emotion.charAt(0).toUpperCase() +
+                emotion.slice(1);
+
+            confidenceDisplay.textContent =
+                "Detection Confidence: " +
+                result.confidence;
+
+            const randomReply =
+                getRandomResponse(
+                    responses[emotion]
+                );
+
+            const randomPlayerReply =
+                getRandomResponse(
+                    playerResponses[emotion]
+                );
+
+            userInput.value = "";
+
+
+            setTimeout(() => {
+
+                addMessage(
+                    "AI Coach: " +
+                    randomReply,
+                    "bot-message"
+                );
+
+            }, 500);
+
+
+            setTimeout(() => {
+
+                addMessage(
+                    "Example Player Response: " +
+                    randomPlayerReply,
+                    "bot-message"
+                );
+
+                isResponding = false;
+
+                sendButton.disabled = false;
+                sendButton.textContent = "Send";
+
+                userInput.focus();
+
+            }, 1200);
+
+        }
+
+        sendButton.addEventListener(
+            "click",
+            sendMessage
+        );
+
+
+        userInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if(event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    sendMessage();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
