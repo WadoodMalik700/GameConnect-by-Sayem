@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+
+    <a href="index.html">Home</a>
+
+    <a href="profile.html">Profile</a>
+
+    <a href="matchmaking.html">Matchmaking</a>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="chatbot.html">AI Coach</a>
+
+</nav>
+
+    <div class="form-container">
+
+        <h1>Create Your Account</h1>
+
+        <form id="registerForm">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Username"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <label for="game">Favourite Game</label>
+            <input
+                type="text"
+                id="game"
+                placeholder="Valorant, Call of Duty (ew), Overwatch..."
+                required
+            >
+
+            <label for="skillLevel">Skill Level</label>
+            <select id="skillLevel" required>
+                <option value="">Select Skill Level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <label for="playstyle">Playstyle</label>
+            <select id="playstyle" required>
+                <option value="">Select Playstyle</option>
+                <option>Casual</option>
+                <option>Competitive</option>
+                <option>Hybrid</option>
+            </select>
+
+            <label for="goal">Social Goal</label>
+            <select id="goal" required>
+                <option value="">Select Social Goal</option>
+                <option>Looking for Friends</option>
+                <option>Casual Gaming</option>
+                <option>Competitive Team</option>
+                <option>Learning New Games</option>
+            </select>
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        document
+            .getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                alert(
+                    "Account created successfully!\n\nRedirecting to profile setup..."
+                );
+
+                window.location.href = "profile.html";
+
+            });
+
+    </script>
+
+</body>
+</html>
