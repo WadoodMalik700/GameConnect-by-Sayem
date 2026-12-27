@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave A Review - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+
+    <a href="index.html">Home</a>
+
+    <a href="profile.html">Profile</a>
+
+    <a href="matchmaking.html">Matchmaking</a>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="chatbot.html">AI Coach</a>
+
+</nav>
+
+    <div class="form-container">
+
+        <h1>Session Review</h1>
+
+        <p class="review-description">
+            Please leave a review on the player experience as it can help us improve your experience.
+        </p>
+
+        <form id="reviewForm">
+
+            <label>Profile Accuracy</label>
+
+            <div class="rating-container">
+
+                <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value="5"
+                    class="rating-slider"
+                    id="profileRating"
+                >
+
+                <span id="profileValue">5</span>
+
+            </div>
+
+            <label>Communication Quality</label>
+
+            <div class="rating-container">
+
+                <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value="5"
+                    class="rating-slider"
+                    id="communicationRating"
+                >
+
+                <span id="communicationValue">5</span>
+
+            </div>
+
+            <label>Teamwork Quality</label>
+
+            <div class="rating-container">
+
+                <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value="5"
+                    class="rating-slider"
+                    id="teamworkRating"
+                >
+
+                <span id="teamworkValue">5</span>
+
+            </div>
+
+            <label>Would you play together again?</label>
+
+            <select required>
+                <option value="">Select Option</option>
+                <option>Yes</option>
+                <option>Maybe</option>
+                <option>No</option>
+            </select>
+
+            <label>Written Feedback</label>
+
+            <textarea
+                rows="6"
+                placeholder="Tell us about your experience..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn">
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function setupSlider(sliderId, valueId) {
+
+            const slider =
+                document.getElementById(sliderId);
+
+            const value =
+                document.getElementById(valueId);
+
+            function updateSlider() {
+
+                const sliderValue =
+                    parseInt(slider.value);
+
+                value.textContent = sliderValue;
+
+                value.classList.remove(
+                    "rating-low",
+                    "rating-medium",
+                    "rating-high"
+                );
+
+                if(sliderValue <= 3) {
+
+                    value.classList.add("rating-low");
+
+                }
+                else if(sliderValue <= 7) {
+
+                    value.classList.add("rating-medium");
+
+                }
+                else {
+
+                    value.classList.add("rating-high");
+
+                }
+
+            }
+
+            slider.addEventListener(
+                "input",
+                updateSlider
+            );
+
+            updateSlider();
+
+        }
+
+        setupSlider(
+            "profileRating",
+            "profileValue"
+        );
+
+        setupSlider(
+            "communicationRating",
+            "communicationValue"
+        );
+
+        setupSlider(
+            "teamworkRating",
+            "teamworkValue"
+        );
+
+        document
+            .getElementById("reviewForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+                    localStorage.setItem(
+                        "profileRating",
+                        document.getElementById(
+                            "profileRating"
+                        ).value
+                    );
+
+                    localStorage.setItem(
+                        "communicationRating",
+                        document.getElementById(
+                            "communicationRating"
+                        ).value
+                    );
+
+                    localStorage.setItem(
+                        "teamworkRating",
+                        document.getElementById(
+                            "teamworkRating"
+                        ).value
+                    );
+
+                    alert(
+                        "Review submitted successfully!\n\nGenerating AI feedback..."
+                    );
+
+                    window.location.href =
+                        "dashboard.html";
+
+                }
+
+            );
+
+    </script>
+
+</body>
+</html>
