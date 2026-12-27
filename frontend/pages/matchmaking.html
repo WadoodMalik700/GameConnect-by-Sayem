@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchmaking - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+
+    <a href="index.html">Home</a>
+
+    <a href="profile.html">Profile</a>
+
+    <a href="matchmaking.html">Matchmaking</a>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="chatbot.html">AI Coach</a>
+
+</nav>
+
+    <header>
+        <h1>Matchmaking Results</h1>
+
+        <p class="tagline">
+            Based on your preferences here are the best results we can find.
+        </p>
+    </header>
+
+    <main>
+
+        <section class="features" id="matchContainer">
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const userPlaystyle =
+            localStorage.getItem("playstyle") || "Casual";
+
+        const userGoal =
+            localStorage.getItem("goal") || "Friends";
+
+        const userGames =
+            localStorage.getItem("favoriteGames") || "Valorant";
+
+        const personalities = {
+
+            casual: [
+                "Friendly",
+                "Social",
+                "Relaxed",
+                "Supportive",
+                "Patient",
+                "Welcoming"
+            ],
+
+            competitive: [
+                "Strategic",
+                "Leader",
+                "Focused",
+                "Mentor",
+                "Driven",
+                "Tactical"
+            ]
+
+        };
+
+        const names = [
+            "SayemIsTheCoolest",
+            "CODistrash",
+            "Fortnitehater67",
+            "IDONTHAVEAMIC00",
+            "2kGlazer5",
+            "Violett1st",
+            "AbidMaliksFriend",
+            "TescoMealDeal",
+            "PineapplePizzaLover",
+            "WereYouExpectingAName"
+        ];
+
+        const games = [
+            "Valorant",
+            "Marvel Rivals",
+            "Overwatch",
+            "Call of Duty (still ew)",
+            "Minecraft",
+            "Apex Legends"
+        ];
+
+        const goals = [
+            "Friends",
+            "Teammates",
+            "Community",
+            "Learning Group"
+        ];
+
+        const container =
+            document.getElementById("matchContainer");
+
+        for(let i = 0; i < 3; i++) {
+
+            let personalityPool;
+
+            if(userPlaystyle === "Competitive") {
+
+                personalityPool =
+                    personalities.competitive;
+
+            }
+            else {
+
+                personalityPool =
+                    personalities.casual;
+
+            }
+
+            const personality =
+                personalityPool[
+                    Math.floor(
+                        Math.random() *
+                        personalityPool.length
+                    )
+                ];
+
+            const compatibility =
+                Math.floor(
+                    Math.random() * 15
+                ) + 85;
+
+            const gameTwo =
+                games[
+                    Math.floor(
+                        Math.random() *
+                        games.length
+                    )
+                ];
+
+            let goal = userGoal;
+
+            if(Math.random() > 0.6) {
+
+                goal =
+                    goals[
+                        Math.floor(
+                            Math.random() *
+                            goals.length
+                        )
+                    ];
+
+            }
+
+            const playerName =
+                names[
+                    Math.floor(
+                        Math.random() *
+                        names.length
+                    )
+                ];
+
+            const card = `
+
+                <div class="feature-card">
+
+                    <h3>
+                        ${playerName}
+                    </h3>
+
+                    <p>
+                        <strong>Games:</strong>
+                        ${userGames},
+                        ${gameTwo}
+                    </p>
+
+                    <p>
+                        <strong>Playstyle:</strong>
+                        ${userPlaystyle}
+                    </p>
+
+                    <p>
+                        <strong>Personality:</strong>
+                        ${personality}
+                    </p>
+
+                    <p>
+                        <strong>Looking For:</strong>
+                        ${goal}
+                    </p>
+
+                    <p>
+                        <strong>Compatibility:</strong>
+                        ${compatibility}%
+                    </p>
+
+                    <button class="btn connect-btn">
+                        Connect
+                    </button>
+
+                </div>
+
+            `;
+
+            container.innerHTML += card;
+
+        }
+
+        document.addEventListener(
+            "click",
+            function(event) {
+
+                if(
+                    event.target.classList.contains(
+                        "connect-btn"
+                    )
+                ) {
+
+                    alert(
+                        "Connection request sent successfully!"
+                    );
+
+                    window.location.href =
+                        "review.html";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
