@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Feedback Dashboard - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+
+        <a href="index.html">Home</a>
+
+        <a href="profile.html">Profile</a>
+
+        <a href="matchmaking.html">Matchmaking</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="chatbot.html">AI Coach</a>
+
+    </nav>
+
+    <header>
+
+        <h1>AI Feedback Dashboard</h1>
+
+        <p class="tagline">
+            Here you can take a look at your strengths and what you can improve on.
+        </p>
+
+    </header>
+
+    <main>
+
+        <div class="dashboard-container">
+
+            <div class="feature-card">
+
+                <h3>Community Profile</h3>
+
+                <p id="profileSummary"></p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Community Reputation</h3>
+
+                <h2
+                    class="score"
+                    id="scoreDisplay"
+                >
+                    Loading...
+                </h2>
+
+                <p id="titleDisplay">
+                    Loading...
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Your Strengths</h3>
+
+                <ul
+                    class="dashboard-list"
+                    id="strengthList"
+                >
+                </ul>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Suggested Improvements</h3>
+
+                <ul
+                    class="dashboard-list"
+                    id="improvementList"
+                >
+                </ul>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>AI Overview</h3>
+
+                <p id="summaryText"></p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>What you can do next:</h3>
+
+                <p>
+                    Try out our brand new AI coach which will guide you on how to improve your communication skills.
+                </p>
+
+                <button
+                    class="btn"
+                    id="coachButton"
+                >
+                    Open AI Coach
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const displayName =
+            localStorage.getItem("displayName")
+            || "Player";
+
+        const playstyle =
+            localStorage.getItem("playstyle")
+            || "Casual";
+
+        const goal =
+            localStorage.getItem("goal")
+            || "Friends";
+
+        document.getElementById(
+            "profileSummary"
+        ).innerHTML =
+
+        `
+        <strong>Name:</strong>
+        ${displayName}
+
+        <br><br>
+
+        <strong>Playstyle:</strong>
+        ${playstyle}
+
+        <br><br>
+
+        <strong>Current Goal:</strong>
+        ${goal}
+        `;
+
+        const profileRating =
+            parseInt(
+                localStorage.getItem(
+                    "profileRating"
+                )
+            ) || 5;
+
+        const communicationRating =
+            parseInt(
+                localStorage.getItem(
+                    "communicationRating"
+                )
+            ) || 5;
+
+        const teamworkRating =
+            parseInt(
+                localStorage.getItem(
+                    "teamworkRating"
+                )
+            ) || 5;
+
+        const averageScore =
+        (
+            profileRating +
+            communicationRating +
+            teamworkRating
+        ) / 3;
+
+        const score =
+            Math.round(
+                averageScore * 10
+            );
+
+        document.getElementById(
+            "scoreDisplay"
+        ).textContent =
+            score + " / 100";
+
+        let title = "";
+        let summary = "";
+
+        if(score >= 90) {
+
+            title =
+                "Perfection!";
+
+            summary =
+                "Impressive! You've shown others that you are the perfect role model for others to follow.";
+
+        }
+        else if(score >= 80) {
+
+            title =
+                "Amazing!";
+
+            summary =
+                "It seems you are well known amoungst the community for being a great person that anyone can be around.";
+
+        }
+        else if(score >= 70) {
+
+            title =
+                "Great!";
+
+            summary =
+                "Based on community feedback you contribute a lot to your team, keep it up!";
+
+        }
+        else if(score >= 60) {
+
+            title =
+                "Good";
+
+            summary =
+                "Some may disagree but majority of players seem satisfied with your effort and teamwork.";
+
+        }
+        else if(score >= 50) {
+
+            title =
+                "Okay";
+
+            summary =
+                "You are learning more about how to be more comfortable with others, keep working on your teamwork and communication to try and improve your score.";
+
+        }
+        else {
+
+            title =
+                "Pretty bad (sorry)";
+
+            summary =
+                "It's okay we all have our stuggles, please use the AI coach to help you connect better with others.";
+
+        }
+
+        document.getElementById(
+            "titleDisplay"
+        ).textContent =
+            title;
+
+        document.getElementById(
+            "summaryText"
+        ).textContent =
+            summary;
+
+        const strengths = [];
+        const improvements = [];
+
+        if(profileRating >= 7) {
+
+            strengths.push(
+                "Profile matches players expectations"
+            );
+
+        }
+        else {
+
+            improvements.push(
+                "Provide a more clean and detailed profile description"
+            );
+
+        }
+
+        if(communicationRating >= 7) {
+
+            strengths.push(
+                "Great at communicating with others"
+            );
+
+        }
+        else {
+
+            improvements.push(
+                "Try not to be too nervous and be more talkative if you feel comfortable"
+            );
+
+        }
+
+        if(teamworkRating >= 7) {
+
+            strengths.push(
+                "Really good teamwork"
+            );
+
+        }
+        else {
+
+            improvements.push(
+                "Being more cooperative with your team can help improve results of matches"
+            );
+
+        }
+
+        const strengthList =
+            document.getElementById(
+                "strengthList"
+            );
+
+        strengths.forEach(item => {
+
+            strengthList.innerHTML +=
+                `<li>${item}</li>`;
+
+        });
+
+        const improvementList =
+            document.getElementById(
+                "improvementList"
+            );
+
+        improvements.forEach(item => {
+
+            improvementList.innerHTML +=
+                `<li>${item}</li>`;
+
+        });
+
+        document
+            .getElementById(
+                "coachButton"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    window.location.href =
+                        "chatbot.html";
+
+                }
+            );
+
+    </script>
+
+</body>
+</html>
