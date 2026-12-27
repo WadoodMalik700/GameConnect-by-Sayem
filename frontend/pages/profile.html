@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setup - GameConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+
+    <a href="index.html">Home</a>
+
+    <a href="profile.html">Profile</a>
+
+    <a href="matchmaking.html">Matchmaking</a>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="chatbot.html">AI Coach</a>
+
+</nav>
+
+    <div class="form-container">
+
+        <h1>Complete Your Gaming Profile</h1>
+
+        <form id="profileForm">
+
+            <label>Display Name</label>
+            <input
+                type="text"
+                id="displayName"
+                placeholder="What should other players call you?"
+                required
+            >
+
+            <label>Favourite Games</label>
+            <input
+                type="text"
+                id="favoriteGames"
+                placeholder="Valorant, Call of Duty (ew), Overwatch..."
+                required
+            >
+
+            <label>About Me</label>
+            <textarea
+                id="aboutMe"
+                placeholder="Tell players a little about yourself..."
+                rows="4"
+                required
+            ></textarea>
+
+            <label>Playstyle</label>
+            <select id="playstyle" required>
+                <option value="">Choose Playstyle</option>
+                <option>Casual</option>
+                <option>Competitive</option>
+                <option>Hybrid</option>
+            </select>
+
+            <label>Communication Preference</label>
+            <select id="communication" required>
+                <option value="">Choose Preference</option>
+                <option>Voice Chat</option>
+                <option>Text Chat</option>
+                <option>Both</option>
+            </select>
+
+            <label>Looking For</label>
+            <select id="goal" required>
+                <option value="">Choose Goal</option>
+                <option>Friends</option>
+                <option>Teammates</option>
+                <option>Community</option>
+                <option>Learning Group</option>
+            </select>
+
+            <button type="submit" class="btn">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        document
+            .getElementById("profileForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                localStorage.setItem(
+                    "displayName",
+                    document.getElementById("displayName").value
+                );
+
+                localStorage.setItem(
+                    "favoriteGames",
+                    document.getElementById("favoriteGames").value
+                );
+
+                localStorage.setItem(
+                    "aboutMe",
+                    document.getElementById("aboutMe").value
+                );
+
+                localStorage.setItem(
+                    "playstyle",
+                    document.getElementById("playstyle").value
+                );
+
+                localStorage.setItem(
+                    "communication",
+                    document.getElementById("communication").value
+                );
+
+                localStorage.setItem(
+                    "goal",
+                    document.getElementById("goal").value
+                );
+
+                alert(
+                    "Profile completed successfully!\n\nFinding compatible players..."
+                );
+
+                window.location.href = "matchmaking.html";
+
+            });
+
+    </script>
+
+</body>
+</html>
